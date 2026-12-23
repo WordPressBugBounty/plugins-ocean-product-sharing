@@ -23,13 +23,15 @@ if ( ! function_exists( 'ops_social_share_sites' ) ) {
 		// Get socials from Customizer
 		$socials = get_theme_mod( 'ops_product_sharing_sites', $socials );
 
-		if (is_string($socials)) {
-			$socials = json_decode($socials, true);
+		// The Customizer saves a JSON list; older values can be a plain comma list
+		if ( is_string( $socials ) ) {
+			$decoded = json_decode( $socials, true );
+			$socials = ( null === $decoded && '' !== $socials ) ? $socials : $decoded;
 		}
 
 		// Turn into array if string
 		if ( $socials && ! is_array( $socials ) ) {
-			$socials = explode( ',', $socials );
+			$socials = array_map( 'trim', explode( ',', $socials ) );
 		}
 
 		// Apply filters for easy modification

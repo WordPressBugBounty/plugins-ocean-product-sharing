@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ocean Product Sharing 2.2.4\n"
+"Project-Id-Version: Ocean Product Sharing 2.2.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ocean-product-sharing\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-18T10:00:23+00:00\n"
+"POT-Creation-Date: 2026-12-21T19:48:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ocean-product-sharing\n"
@@ -112,42 +112,42 @@ msgstr ""
 msgid "2.4.0"
 msgstr ""
 
-#: template/product-share.php:62
+#: template/product-share.php:82
 msgid "Share this product on social media"
 msgstr ""
 
-#: template/product-share.php:73
+#: template/product-share.php:93
 msgid "Share this product on X"
 msgstr ""
 
-#: template/product-share.php:74
-#: template/product-share.php:92
+#: template/product-share.php:94
 #: template/product-share.php:112
-#: template/product-share.php:135
+#: template/product-share.php:132
+#: template/product-share.php:155
 msgid "Opens in a new window"
 msgstr ""
 
-#: template/product-share.php:80
+#: template/product-share.php:100
 msgid "Tweet This Product"
 msgstr ""
 
-#: template/product-share.php:91
-#: template/product-share.php:100
+#: template/product-share.php:111
+#: template/product-share.php:120
 msgid "Share on Facebook"
 msgstr ""
 
-#: template/product-share.php:111
+#: template/product-share.php:131
 msgid "Share on Pinterest"
 msgstr ""
 
-#: template/product-share.php:123
+#: template/product-share.php:143
 msgid "Pin This Product"
 msgstr ""
 
-#: template/product-share.php:134
+#: template/product-share.php:154
 msgid "Share via email"
 msgstr ""
 
-#: template/product-share.php:142
+#: template/product-share.php:162
 msgid "Mail This Product"
 msgstr ""

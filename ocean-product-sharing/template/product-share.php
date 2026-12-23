@@ -19,38 +19,58 @@ if ( empty( $sites ) ) {
 }
 
 // Vars
-$product_title = wp_strip_all_tags( get_the_title() );
+// get_the_title() turns "&" into "&#038;": decode it so the shared text is the title people see.
+$product_title = html_entity_decode( wp_strip_all_tags( get_the_title() ), ENT_QUOTES, get_bloginfo( 'charset' ) );
 $product_url   = get_permalink();
 $product_img   = wp_get_attachment_url( get_post_thumbnail_id() );
 
+// add_query_arg() does not encode values, so encode them first: an "&" or "#" in the title would
+// otherwise end the parameter and cut the shared text. A false value (no product image) stays false,
+// so add_query_arg() still leaves that parameter out.
+$ops_encode = static function ( $value ) {
+	return false === $value ? false : rawurlencode( (string) $value );
+};
+
 $twitter_url = add_query_arg(
-	array(
-		'text' => $product_title,
-		'url'  => $product_url,
+	array_map(
+		$ops_encode,
+		array(
+			'text' => $product_title,
+			'url'  => $product_url,
+		)
 	),
 	'https://twitter.com/intent/tweet'
 );
 
 $facebook_url = add_query_arg(
-	array(
-		'u' => $product_url,
+	array_map(
+		$ops_encode,
+		array(
+			'u' => $product_url,
+		)
 	),
 	'https://www.facebook.com/sharer.php'
 );
 
 $pinterest_url = add_query_arg(
-	array(
-		'url'         => $product_url,
-		'media'       => $product_img,
-		'description' => $product_title,
+	array_map(
+		$ops_encode,
+		array(
+			'url'         => $product_url,
+			'media'       => $product_img,
+			'description' => $product_title,
+		)
 	),
 	'https://www.pinterest.com/pin/create/button/'
 );
 
 $email_url = add_query_arg(
-	array(
-		'subject' => $product_title,
-		'body'    => $product_url,
+	array_map(
+		$ops_encode,
+		array(
+			'subject' => $product_title,
+			'body'    => $product_url,
+		)
 	),
 	'mailto:'
 );
